@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5001/api/auth";
+const API_URL = "https://learnhub-backend-nj4e.onrender.com/api/auth";
 
 // REGISTER
 const registerForm = document.getElementById("registerForm");

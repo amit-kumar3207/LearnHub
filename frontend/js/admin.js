@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5001/api";
+const API_URL = "https://learnhub-backend-nj4e.onrender.com/api";
 
 // Get Login Details
 const token = localStorage.getItem("learnhubToken");
