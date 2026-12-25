@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">LearnHub</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Teacher Dashboard -->
+    <section class="dashboard">
+
+        <h1>Teacher Dashboard</h1>
+        <p>Welcome, <span id="teacherName">Teacher</span>!</p>
+
+        <!-- Dashboard Statistics -->
+        <div class="stats">
+
+            <div class="stat-card">
+                <h2 id="myCourses">0</h2>
+                <p>My Courses</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalStudents">0</h2>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalAssignments">0</h2>
+                <p>Assignments</p>
+            </div>
+
+        </div>
+
+        <!-- Course Management -->
+        <h2>Course Management</h2>
+        <p>You can create and manage your courses here.</p>
+
+        <hr>
+
+        <!-- My Courses -->
+        <h2>My Courses</h2>
+
+        <div id="teacherCourses" class="stats">
+            <p>Loading courses...</p>
+        </div>
+
+        <hr>
+
+        <!-- Create Course and Add Lesson -->
+        <div class="form-row">
+
+            <!-- Create Course -->
+            <div class="form-card">
+
+                <h2>Create New Course</h2>
+
+                <div id="courseFormContainer">
+                    <form id="courseForm">
+
+                        <label for="courseTitle">Course Title</label>
+                        <input type="text" id="courseTitle" required>
+
+                        <label for="courseDescription">Description</label>
+                        <textarea id="courseDescription" required></textarea>
+
+                        <label for="courseCategory">Category</label>
+                        <select id="courseCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Database">Database</option>
+                            <option value="Design">Design</option>
+                        </select>
+
+                        <label for="coursePrice">Price</label>
+                        <input type="number" id="coursePrice" min="0" value="0">
+
+                        <label for="courseThumbnail">Thumbnail URL</label>
+                        <input type="url" id="courseThumbnail">
+
+                        <button type="submit" class="auth-button">
+                            Save Course
+                        </button>
+
+                    </form>
+                </div>
+
+                <div id="courseMessage"></div>
+
+            </div>
+
+            <!-- Add Lesson -->
+            <div class="form-card">
+
+                <h2>Add Course Lesson</h2>
+                <p>Add lessons to your existing courses.</p>
+
+                <form id="lessonForm">
+
+                    <label for="lessonCourse">Select Course</label>
+                    <select id="lessonCourse" required>
+                        <option value="">Select Course</option>
+                    </select>
+
+                    <label for="lessonTitle">Lesson Title</label>
+                    <input
+                        type="text"
+                        id="lessonTitle"
+                        placeholder="Example: Introduction to CSS"
+                        required
+                    >
+
+                    <label for="lessonContent">Lesson Content</label>
+                    <textarea
+                        id="lessonContent"
+                        placeholder="Write lesson details here..."
+                        required
+                    ></textarea>
+
+                    <label for="lessonVideoUrl">Video URL (Optional)</label>
+                    <input
+                        type="url"
+                        id="lessonVideoUrl"
+                        placeholder="https://example.com/video"
+                    >
+
+                    <label for="lessonOrder">Lesson Order</label>
+                    <input
+                        type="number"
+                        id="lessonOrder"
+                        min="1"
+                        value="1"
+                        required
+                    >
+
+                    <button type="submit" class="auth-button">
+                        Add Lesson
+                    </button>
+
+                </form>
+
+                <div id="lessonMessage"></div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Create Quiz and Assignment -->
+        <div class="form-row">
+
+            <!-- Create Quiz -->
+            <div class="form-card">
+
+                <h2>Create Quiz</h2>
+
+                <form id="quizForm">
+
+                    <label for="quizCourse">Select Course</label>
+                    <select id="quizCourse" required>
+                        <option value="">Select Course</option>
+                    </select>
+
+                    <label for="quizTitle">Quiz Title</label>
+                    <input type="text" id="quizTitle" required>
+
+                    <label for="quizQuestion">Question</label>
+                    <textarea id="quizQuestion" required></textarea>
+
+                    <label for="quizOption1">Option 1</label>
+                    <input type="text" id="quizOption1" required>
+
+                    <label for="quizOption2">Option 2</label>
+                    <input type="text" id="quizOption2" required>
+
+                    <label for="quizOption3">Option 3</label>
+                    <input type="text" id="quizOption3" required>
+
+                    <label for="quizOption4">Option 4</label>
+                    <input type="text" id="quizOption4" required>
+
+                    <label for="quizCorrectAnswer">Correct Answer</label>
+                    <select id="quizCorrectAnswer" required>
+                        <option value="">Select Correct Answer</option>
+                        <option value="0">Option 1</option>
+                        <option value="1">Option 2</option>
+                        <option value="2">Option 3</option>
+                        <option value="3">Option 4</option>
+                    </select>
+
+                    <button type="submit" class="auth-button">
+                        Create Quiz
+                    </button>
+
+                </form>
+
+                <div id="quizMessage"></div>
+
+            </div>
+
+            <!-- Create Assignment -->
+            <div class="form-card">
+
+                <h2>Create Assignment</h2>
+
+                <form id="assignmentForm">
+
+                    <label for="assignmentCourse">Select Course</label>
+                    <select id="assignmentCourse" required>
+                        <option value="">Select Course</option>
+                    </select>
+
+                    <label for="assignmentTitle">Assignment Title</label>
+                    <input type="text" id="assignmentTitle" required>
+
+                    <label for="assignmentDescription">Description</label>
+                    <textarea id="assignmentDescription" required></textarea>
+
+                    <label for="assignmentDueDate">Due Date</label>
+                    <input type="date" id="assignmentDueDate">
+
+                    <button type="submit" class="auth-button">
+                        Create Assignment
+                    </button>
+
+                </form>
+
+                <div id="assignmentMessage"></div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Quiz Results -->
+        <h2>Quiz Results</h2>
+
+        <div id="quizResults" class="stats">
+            <p>Loading quiz results...</p>
+        </div>
+
+        <hr>
+
+        <!-- Assignment Submissions -->
+        <h2>Assignment Submissions</h2>
+
+        <div id="assignmentSubmissions" class="stats">
+            <p>Loading assignment submissions...</p>
+        </div>
+
+    </section>
+
+    <script src="js/teacher.js"></script>
+
+</body>
+</html>

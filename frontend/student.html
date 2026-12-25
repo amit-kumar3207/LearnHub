@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">LearnHub</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Student Dashboard -->
+    <section class="dashboard">
+
+        <h1>Student Dashboard</h1>
+        <p>Welcome, <span id="studentName">Student</span>!</p>
+
+        <!-- Dashboard Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <h2 id="enrolledCount">0</h2>
+                <p>Enrolled Courses</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="learningProgress">0%</h2>
+                <p>Learning Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="completedCount">0</h2>
+                <p>Completed Courses</p>
+            </div>
+        </div>
+
+        <!-- Available Courses -->
+        <h2>Available Courses</h2>
+        <div id="courseList" class="stats">
+            <p>Loading courses...</p>
+        </div>
+
+        <!-- Enrolled Courses -->
+        <h2>My Enrolled Courses</h2>
+        <div id="myEnrollments" class="stats">
+            <p>Loading my courses...</p>
+        </div>
+
+        <!-- Quizzes -->
+        <h2>My Quizzes</h2>
+        <div id="quizList" class="stats">
+            <p>Quizzes will appear here.</p>
+        </div>
+
+        <!-- Assignments -->
+        <h2>My Assignments</h2>
+        <div id="assignmentList" class="stats">
+            <p>Assignments will appear here.</p>
+        </div>
+
+    </section>
+
+    <script src="js/student.js"></script>
+
+</body>
+</html>

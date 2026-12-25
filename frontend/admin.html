@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - LearnHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">LearnHub Admin</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <section class="dashboard">
+
+        <h1>Admin Dashboard</h1>
+
+        <p>
+            Welcome,
+            <span id="adminName">Admin</span>!
+        </p>
+
+        <!-- Dashboard Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <h2>0</h2>
+                <p>Total Users</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>0</h2>
+                <p>Total Courses</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>0</h2>
+                <p>Total Teachers</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>0</h2>
+                <p>Total Students</p>
+            </div>
+        </div>
+
+        <!-- Platform Management -->
+        <h2>Platform Management</h2>
+        <p>Manage users, teachers and courses from this dashboard.</p>
+
+        <!-- User Management -->
+        <h2>User Management</h2>
+
+        <div class="table-container">
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usersList">
+                    <tr>
+                        <td colspan="3">Loading users...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
